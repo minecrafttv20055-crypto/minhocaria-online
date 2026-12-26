@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "description": "Jogo online de artilharia 2D por turnos para celular: 4 pessoas, 5 minhocas cada, servidor autoritativo.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "minhocaria-online",
+  "private": true,
+  "scripts": {
+    "shots": "node tests/screenshots.mjs",
+    "start": "node server/server.js",
+    "test": "node --test tests/sim.test.js tests/animacoes.test.js tests/dano-balanceamento.test.js tests/integration.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "devDependencies": {
+    "puppeteer": "^26.3.0"
+  }
+}

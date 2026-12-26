@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d5f6e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Minhocaria Online</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ícones desenhados (SVG próprio, sem emojis) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M4.5 15.5 12 8l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M4.5 8.5 12 16l7.5-7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 20V7M6 12.5 12 6l6 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 21.5h15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M5 19c0-7 4.5-11 10.5-11M15.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="19.5" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-weapon" viewBox="0 0 24 24"><g transform="rotate(-24 12 12)"><rect x="2.5" y="9.6" width="16" height="4.8" rx="2.2" fill="currentColor"/><rect x="17.4" y="8.6" width="4.4" height="6.8" rx="1.6" fill="currentColor" opacity=".72"/><rect x="8" y="14.2" width="3.4" height="5" rx="1.2" fill="currentColor" opacity=".85"/><rect x="5.4" y="6.4" width="5.4" height="3.2" rx="1.2" fill="currentColor" opacity=".85"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.6v4M12 17.4v4M2.6 12h4M17.4 12h4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M8.5 4 3 6v14l5.5-2 7 2L21 18V4l-5.5 2-7-2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.5 4v14M15.5 6v14" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.6" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4Z" fill="currentColor"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.4 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4Z" fill="currentColor"/><path d="m16.5 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21.5v-18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5.5 4c3.4-2 6.4 1.6 10.5 0v7c-4.1 1.6-7.1-2-10.5 0Z" fill="currentColor"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.6 5 13.4h5L8.8 21.4 19 10.2h-5.2l-.6-7.6Z" fill="currentColor"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.2a1.7 1.7 0 0 1 3.4 0V11m0-5.6a1.7 1.7 0 0 1 3.4 0V11m0-4.4a1.7 1.7 0 0 1 3.4 0V13c0 4.4-2.8 7.6-7 7.6S5.6 17.6 4 13.6L2.8 10.8c-.4-1 .2-2 1.1-2.3.8-.3 1.7.2 2.1 1L7 11.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 8.5v-3a2.4 2.4 0 0 0-2.4-2.4H5.9A2.4 2.4 0 0 0 3.5 5.5v7.2a2.4 2.4 0 0 0 2.4 2.4h2.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.6 5 5L19.5 6.8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 18.5 2.6 8l5.6 4L12 5l3.8 7 5.6-4-.9 10.5H3.5Z" fill="currentColor"/><rect x="3.5" y="19.4" width="17" height="2.2" rx="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10.4a2.9 2.9 0 1 0-2.9-2.9M3 12.6h15.2a3 3 0 1 1-3 3M3 17h7.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="bg-scene" aria-hidden="true">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7c948"/><stop offset=".5" stop-color="#f59e42"/>
+        <stop offset=".82" stop-color="#e8734a"/><stop offset="1" stop-color="#c65b39"/>
+      </linearGradient>
+      <linearGradient id="bgRock" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6b5a33"/><stop offset="1" stop-color="#3f3a22"/>
+      </linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#bgSky)"/>
+    <circle cx="1180" cy="270" r="150" fill="#fff3b0" opacity=".45"/>
+    <circle cx="1180" cy="270" r="62" fill="#fff8d6"/>
+    <g fill="#e89a55" opacity=".75">
+      <ellipse cx="300" cy="170" rx="250" ry="34"/><ellipse cx="760" cy="110" rx="320" ry="28"/>
+      <ellipse cx="1350" cy="150" rx="270" ry="30"/><ellipse cx="520" cy="300" rx="300" ry="26"/>
+      <ellipse cx="1150" cy="420" rx="340" ry="24"/>
+    </g>
+    <path d="M0 900 L0 700 Q180 610 340 665 Q430 560 610 600 Q760 500 930 575 Q1080 480 1250 560 Q1420 500 1600 590 L1600 900Z" fill="#b06a35" opacity=".8"/>
+    <path d="M0 900 L0 790 Q140 700 300 745 L360 640 Q470 590 560 660 L640 740 Q800 660 950 720 L1030 615 Q1160 565 1255 645 L1330 730 Q1470 670 1600 730 L1600 900Z" fill="url(#bgRock)"/>
+    <path d="M0 792 Q140 702 300 747 L360 642 Q470 592 560 662 L640 742 Q800 662 950 722 L1030 617 Q1160 567 1255 647 L1330 732 Q1470 672 1600 732 L1600 762 Q1470 702 1330 762 L1255 677 Q1160 597 1030 647 L950 752 Q800 692 640 772 L560 692 Q470 622 360 672 L300 777 Q140 732 0 822Z" fill="#58a832"/>
+    <g stroke="#3e8e2f" stroke-width="13" stroke-linecap="round" fill="none">
+      <path d="M1180 612 Q1160 560 1110 548"/><path d="M1180 612 Q1185 552 1145 528"/>
+      <path d="M1180 612 Q1210 556 1262 548"/><path d="M1180 612 Q1225 575 1278 588"/>
+      <path d="M1180 612 Q1148 582 1098 592"/>
+    </g>
+    <path d="M1172 700 Q1174 648 1180 612" stroke="#8a6d45" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <g fill="#ff5d8f"><circle cx="430" cy="628" r="11"/><circle cx="462" cy="640" r="8"/><circle cx="1080" cy="600" r="10"/><circle cx="1400" cy="700" r="9"/><circle cx="220" cy="730" r="9"/></g>
+    <rect y="856" width="1600" height="44" fill="#7a4a1e" opacity=".9"/>
+    <path d="M0 858 Q100 848 200 858 T400 858 T600 858 T800 858 T1000 858 T1200 858 T1400 858 T1600 858" stroke="#ffdc96" stroke-width="5" fill="none" opacity=".8"/>
+  </svg>
+</div>
+
+<canvas id="game" hidden></canvas>
+
+<!-- ============================== INÍCIO ============================== -->
+<section id="screen-home" class="screen">
+  <div class="home-wrap">
+    <div class="logo">
+      <svg class="logo-worm" viewBox="0 0 120 110" aria-hidden="true">
+        <path d="M18 96 Q6 92 8 78 Q10 66 22 68" fill="none" stroke="#dd8a5c" stroke-width="11" stroke-linecap="round"/>
+        <path d="M30 100 C22 74 26 44 40 30 C54 16 78 18 88 34 C98 50 94 78 84 92 C74 104 38 110 30 100Z" fill="#f4b183"/>
+        <path d="M52 96 C66 92 80 78 84 58 C86 78 80 94 68 100 C60 103 52 102 52 96Z" fill="#ffe3c2"/>
+        <path d="M28 58 Q58 70 92 56 L93 68 Q58 82 27 70Z" fill="#e53935"/>
+        <path d="M34 34 Q58 12 88 32 L90 42 Q60 26 32 44Z" fill="#e53935"/>
+        <circle cx="30" cy="38" r="7" fill="#c62828"/>
+        <ellipse cx="64" cy="48" rx="7.4" ry="9.4" fill="#fff"/><ellipse cx="82" cy="48" rx="7.4" ry="9.4" fill="#fff"/>
+        <circle cx="66.5" cy="50" r="3.7" fill="#2b1a10"/><circle cx="84.5" cy="50" r="3.7" fill="#2b1a10"/>
+        <circle cx="68" cy="48.4" r="1.3" fill="#fff"/><circle cx="86" cy="48.4" r="1.3" fill="#fff"/>
+        <path d="M66 66 Q76 74 86 64" fill="none" stroke="#8a4b28" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="90" cy="60" rx="6" ry="4" fill="#ff8a80" opacity=".65"/>
+        <g transform="rotate(-18 92 82)"><rect x="66" y="76" width="46" height="12" rx="5" fill="#546e7a"/><rect x="104" y="73.4" width="11" height="17" rx="4" fill="#37474f"/><rect x="80" y="88" width="8" height="12" rx="3" fill="#37474f"/></g>
+      </svg>
+      <h1><span class="logo-a">Minhocaria</span><span class="logo-b">Online</span></h1>
+      <p class="tagline">4 equipes &middot; 5 minhocas cada &middot; artilharia por turnos</p>
+    </div>
+
+    <div class="panel home-panel">
+      <label class="field-label" for="input-name">Nome da sua equipe</label>
+      <input id="input-name" type="text" maxlength="16" autocomplete="off" placeholder="Ex.: Os Minhocões" enterkeyhint="done">
+      <button id="btn-create" class="btn btn-primary btn-big">Criar sala</button>
+      <div class="or-row"><span></span>ou entre com o código<span></span></div>
+      <div class="join-row">
+        <input id="input-code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters"
+               placeholder="CÓDIGO" enterkeyhint="go" aria-label="Código da sala">
+        <button id="btn-join" class="btn btn-secondary">Entrar</button>
+      </div>
+      <button id="btn-reconnect" class="btn btn-ghost" hidden></button>
+      <p id="home-error" class="error-text" role="alert" hidden></p>
+      <div class="home-foot">
+        <button id="btn-help" class="btn btn-small">Como jogar</button>
+        <button id="btn-mute-home" class="btn btn-small btn-icon" aria-label="Som ligado/desligado"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== LOBBY ============================== -->
+<section id="screen-lobby" class="screen" hidden>
+  <div class="panel lobby-panel">
+    <header class="lobby-head">
+      <div class="lobby-tabs"><span class="lobby-tab active">Saguão</span><span class="lobby-tab">Esquema</span></div>
+      <div class="room-code-box">
+        <span class="room-code-label">Código da sala</span>
+        <strong id="room-code">-----</strong>
+        <button id="btn-copy-code" class="btn btn-small btn-icon" aria-label="Copiar código"><svg><use href="#i-copy"/></svg></button>
+      </div>
+      <div id="lobby-status" class="lobby-status">Conectando…</div>
+    </header>
+
+    <div class="lobby-body">
+      <div class="lobby-config">
+        <div class="config-label">Configurações de saguão — <span id="map-name" class="config-value"></span></div>
+        <canvas id="map-preview" width="480" height="270"></canvas>
+        <div id="map-thumbs" class="map-thumbs" role="listbox" aria-label="Escolher mapa"></div>
+        <div class="config-label">Esquema de jogo</div>
+        <div id="scheme-row" class="segmented" role="tablist">
+          <button data-scheme="classico" role="tab">Clássico</button>
+          <button data-scheme="intermediario" role="tab">Intermediário</button>
+          <button data-scheme="minhocagem" role="tab">Minhocagem</button>
+        </div>
+        <p id="scheme-desc" class="scheme-desc"></p>
+      </div>
+
+      <div class="lobby-players">
+        <div class="config-label">Jogadores <span class="config-value" id="players-count"></span></div>
+        <div id="player-slots"></div>
+        <p class="lobby-hint" id="lobby-hint">Compartilhe o código com seus amigos. A partida começa com 2 a 4 equipes, 5 minhocas cada.</p>
+      </div>
+    </div>
+
+    <footer class="lobby-foot">
+      <button id="btn-leave-lobby" class="btn btn-ghost">Sair</button>
+      <button id="btn-ready" class="btn btn-secondary btn-big">Pronto</button>
+      <button id="btn-start" class="btn btn-primary btn-big" hidden>Iniciar partida</button>
+    </footer>
+  </div>
+</section>
+
+<!-- ============================== RESULTADOS ============================== -->
+<section id="screen-results" class="screen" hidden>
+  <div class="panel results-panel">
+    <div class="winner-banner">
+      <svg class="winner-crown"><use href="#i-crown"/></svg>
+      <div>
+        <div class="winner-label">Vitória de</div>
+        <div id="winner-name" class="winner-name">—</div>
+      </div>
+    </div>
+    <table id="results-table">
+      <thead><tr><th>#</th><th>Equipe</th><th>Dano</th><th>Abates</th><th>Minhocas</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="results-foot">
+      <button id="btn-results-home" class="btn btn-ghost">Voltar ao início</button>
+      <button id="btn-rematch" class="btn btn-primary btn-big">Revanche</button>
+    </div>
+    <p class="lobby-hint">Revanche volta todo mundo para a sala de espera, no mesmo código.</p>
+  </div>
+</section>
+
+<!-- ============================== HUD DA PARTIDA ============================== -->
+<div id="hud" hidden>
+  <div id="team-bars"></div>
+
+  <div id="announce" hidden></div>
+
+  <div id="hud-top-right">
+    <button id="btn-cam-worm" class="hud-btn" aria-label="Ir para a minhoca ativa"><svg><use href="#i-target"/></svg></button>
+    <button id="btn-cam-map" class="hud-btn" aria-label="Ver o mapa todo"><svg><use href="#i-map"/></svg></button>
+    <button id="btn-mute" class="hud-btn" aria-label="Som ligado/desligado"></button>
+    <button id="btn-pause" class="hud-btn" aria-label="Menu"><svg><use href="#i-pause"/></svg></button>
+  </div>
+
+  <div id="timer-box">
+    <div id="turn-timer">45</div>
+    <div class="timer-meta">
+      <div id="round-clock">20:00</div>
+      <div id="wind-box" title="Vento">
+        <svg class="wind-icon"><use href="#i-wind"/></svg>
+        <span id="wind-arrows"></span>
+      </div>
+      <div id="phase-label"></div>
+    </div>
+  </div>
+
+  <div id="selected-chip" hidden>
+    <canvas id="selected-icon" width="72" height="72"></canvas>
+    <div>
+      <div id="selected-name"></div>
+      <div id="selected-ammo"></div>
+    </div>
+  </div>
+
+  <div id="controls-left" class="controls">
+    <div class="ctl-row">
+      <button id="btn-up" class="ctl-btn ctl-small" aria-label="Mirar para cima / subir"><svg><use href="#i-up"/></svg></button>
+      <button id="btn-down" class="ctl-btn ctl-small" aria-label="Mirar para baixo / descer"><svg><use href="#i-down"/></svg></button>
+    </div>
+    <div class="ctl-row">
+      <button id="btn-left" class="ctl-btn" aria-label="Andar para a esquerda"><svg><use href="#i-left"/></svg></button>
+      <button id="btn-right" class="ctl-btn" aria-label="Andar para a direita"><svg><use href="#i-right"/></svg></button>
+      <button id="btn-jump" class="ctl-btn" aria-label="Pular"><svg><use href="#i-jump"/></svg></button>
+      <button id="btn-flip" class="ctl-btn" aria-label="Pulo para trás"><svg><use href="#i-flip"/></svg></button>
+    </div>
+  </div>
+
+  <div id="controls-right" class="controls">
+    <div id="fuse-row" hidden>
+      <span class="fuse-label">Tempo</span>
+      <div id="fuse-btns"></div>
+    </div>
+    <button id="btn-second" class="ctl-btn ctl-wide" hidden><svg><use href="#i-bolt"/></svg><span>2º comando</span></button>
+    <button id="btn-use" class="ctl-btn ctl-wide" hidden><svg><use href="#i-hand"/></svg><span id="use-label">Usar</span></button>
+    <div class="ctl-row">
+      <button id="btn-end" class="ctl-btn" aria-label="Encerrar turno"><svg><use href="#i-flag"/></svg></button>
+      <button id="btn-weapons" class="ctl-btn ctl-weapons" aria-label="Abrir arsenal"><svg><use href="#i-weapon"/></svg><span>Armas</span></button>
+    </div>
+  </div>
+
+  <div id="target-hint" hidden>Toque no mapa para escolher o alvo</div>
+</div>
+
+<!-- painel de armas -->
+<aside id="weapon-panel" hidden aria-label="Arsenal">
+  <header>
+    <div class="wp-tabs">
+      <button id="tab-weapons" class="wp-tab active">Arsenal</button>
+      <button id="tab-craft" class="wp-tab" hidden>Fabricar</button>
+    </div>
+    <button id="btn-close-weapons" class="hud-btn" aria-label="Fechar arsenal"><svg><use href="#i-close"/></svg></button>
+  </header>
+  <div id="weapon-grid"></div>
+  <div id="craft-list" hidden></div>
+  <footer id="weapon-detail">
+    <canvas id="detail-icon" width="88" height="88"></canvas>
+    <div class="detail-text">
+      <div id="detail-name">Escolha um item</div>
+      <div id="detail-desc">Toque num item para ver a descrição. Toque de novo (ou no botão Usar) para equipar.</div>
+      <div id="detail-meta"></div>
+    </div>
+    <button id="btn-equip" class="btn btn-primary" disabled>Equipar</button>
+  </footer>
+</aside>
+
+<!-- overlays -->
+<div id="overlay-pause" class="overlay" hidden>
+  <div class="panel overlay-panel">
+    <h2>Menu</h2>
+    <p class="overlay-note">A partida continua no servidor enquanto você está aqui.</p>
+    <button id="btn-resume" class="btn btn-primary btn-big">Continuar</button>
+    <button id="btn-help-2" class="btn btn-secondary">Como jogar</button>
+    <button id="btn-quit-match" class="btn btn-danger">Sair da partida</button>
+  </div>
+</div>
+
+<div id="overlay-help" class="overlay" hidden>
+  <div class="panel overlay-panel help-panel">
+    <h2>Como jogar</h2>
+    <div class="help-scroll">
+      <p><strong>Objetivo:</strong> ser a última equipe com minhocas vivas. Cada equipe tem 5 minhocas e joga um turno por vez.</p>
+      <p><strong>Andar:</strong> botões de seta. <strong>Pular:</strong> botão de pulo; o botão de cambalhota pula para trás.</p>
+      <p><strong>Atirar:</strong> abra <em>Armas</em>, escolha o item, depois <strong>arraste a partir da minhoca</strong> para mirar — a seta mostra direção e força. Soltou, atirou. Arrastar com força fraquinha cancela.</p>
+      <p><strong>Itens de alvo</strong> (ataque aéreo, teleporte, viga…): depois de equipar, toque no ponto do mapa.</p>
+      <p><strong>Granadas e bananas</strong> têm temporizador de 1 a 5 segundos — ajuste nos botões “Tempo”.</p>
+      <p><strong>2º comando:</strong> divide a banana no ar, detona o carneiro-robô, solta a corda etc.</p>
+      <p><strong>Entrar/Usar:</strong> perto de veículo ou construção, o botão contextual entra e sai. Também ativa paraquedas, jetpack e corda equipados.</p>
+      <p><strong>Câmera:</strong> arraste o mapa para olhar, pinçe com dois dedos para zoom. Os botões do canto levam à minhoca ativa ou mostram o mapa todo.</p>
+      <p><strong>Vento</strong> empurra projéteis leves — confira as setas no canto inferior esquerdo. Caixotes trazem vida, armas e peças. Se o tempo da rodada acabar, a água sobe!</p>
+      <p><strong>No Intermediário</strong>, fabrique itens com peças na aba “Fabricar” do arsenal: ficam prontos no seu próximo turno.</p>
+    </div>
+    <button id="btn-close-help" class="btn btn-primary btn-big">Entendi</button>
+  </div>
+</div>
+
+<div id="toast" hidden role="alert"></div>
+<div id="connecting" hidden><div class="spinner"></div><span id="connecting-text">Conectando…</span></div>
+
+<div id="rotate-overlay" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><rect x="34" y="8" width="32" height="58" rx="7" fill="none" stroke="#fff" stroke-width="5"/><path d="M22 78a34 34 0 0 0 48 8" fill="none" stroke="#ffd54f" stroke-width="6" stroke-linecap="round"/><path d="M72 72v14H58" fill="none" stroke="#ffd54f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <p>Vire o celular deitado para jogar</p>
+</div>
+
+<script type="module" src="js/client.js"></script>
+</body>
+</html>

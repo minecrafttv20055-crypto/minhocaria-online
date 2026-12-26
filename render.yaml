@@ -1,0 +1,15 @@
+# Render Blueprint — Minhocaria Online (frente C)
+# Uso: Render Dashboard > New > Blueprint > conectar o repositório.
+# Plano free: o serviço dorme sem uso e acorda na primeira visita (~30-60s).
+services:
+  - type: web
+    name: minhocaria-online
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # PORT é injetada pelo Render automaticamente; não definir aqui.
